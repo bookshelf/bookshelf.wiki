@@ -1,3 +1,5 @@
+## Bookshelf.js Wiki
+
 ### Resources
 
 * Homepage: [http://bookshelfjs.org](http://bookshelfjs.org)
