@@ -1,0 +1,1 @@
+* [Bookshelf-fields](https://github.com/bogus34/bookshelf-fields) - a plugin for field validation and convertion
