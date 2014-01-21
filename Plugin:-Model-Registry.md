@@ -21,7 +21,7 @@ b(); // => TypeError, a is not a function
 Because Node creates empty *copies* of modules to avoid infinite loops with circular dependencies, even `c.js` never gets the `module.exports` object of `b.js`. Circular dependencies are almost guaranteed if you're defining relationships between your model. To help get around this, Bookshelf lets you register your models and collections in a central location so you can call them without dependency issues.
 
 ### Getting Started
-Load the plugin on your Bookshelf instance using `Bookshelf.plugin('register')`.
+Load the plugin on your Bookshelf instance using `Bookshelf.plugin('registry')`.
 
 ### Methods
 ##### `Bookshelf.model(name, [Model])` => `Model`
