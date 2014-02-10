@@ -62,4 +62,4 @@ var Order = Bookshelf.Model.extend({
 module.exports = Bookshelf.model('Order', Order);
 ```
 
-You still have to require the model somewhere to make sure `Bookshelf.model` is called. But you don't have to worry that the module won't be available when required because of how Node handles circular references. By the time you call `new Order({id: 1}).customer()`, the module will be ready and your relationships will work as expected.
+You still have to require the model somewhere to make sure `Bookshelf.model` is called. Here we're requiring it at the top of each file to make sure it's loaded into the registry, but we don't actually need to assign it to a variable. You don't have to worry that the module won't actually be available when required because of how Node handles circular references. By the time you call `new Order({id: 1}).customer()`, the module will be ready and your relationships will work as expected.
