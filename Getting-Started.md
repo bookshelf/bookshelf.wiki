@@ -25,7 +25,7 @@ var Sqlite3 = Bookshelf.initialize({
   }
 });
 
-var Users = Sqlite3.Model.extend({
+var User = Sqlite3.Model.extend({
   tableName: 'users'
 });
 ```
@@ -38,46 +38,35 @@ Generally the format of the API follows this example:
 <<Model>>
   .<<operation>>(<<params>>)
   .<<chainedOperation>>()
-  .then(<<callback>>, <<errback>>);
+  .then(<<callback>>)
+  .catch(<<errback>>);
 ```
 
 ### Reading Records
 
 ```javascript
-Users.collection().fetch().then(function (collection) {
-  collection.forEach(function (item) {
-    console.log(JSON.stringify(item, null, '  '));
-  });
-});
+return User.collection().fetch().mapThen(console.log);
 ```
+
+This fetches the collection, calling [`mapThen`](http://bookshelfjs.org/#Collection-mapThen) to pass each item in the collection to `console.log`.
 
 ### Querying a Specific Record
 
 ```javascript
-Users.collection().query(function (qb) {
-  qb.where('id', '=', 'foobar@gmail.com');
-}).fetchOne().then(function (item) {
-  console.log(JSON.stringify(item, null, '  '));
-});
+return new User({email: 'foobar@gmail.com'})
+  .fetch()
+  .then(console.log);
 ```
 
 ### Inserting a New Record
 
 ```javascript
-  Users.forge({ id: 'foobar@gmail.com' }).save({ salt: 'yayaya' }, { method: 'insert' }).then(function () {
-    Users.collection().fetch().then(function (collection) {
-      collection.forEach(function (item) {
-        console.log(JSON.stringify(item, null, '  '));
-      });
-    });
-  }, function () {
-    console.log('had error');
-  });
+return new User({email: 'foobar@gmail.com' }).save({ salt: 'yayaya' });
 ```
 
-### Detailed Reference
+### Documentation
 
-Also, check out [bookshelfjs.org](http://bookshelfjs.org) for excellent reference material.
+Check out [bookshelfjs.org](http://bookshelfjs.org) for a thorough explanation of the public API methods in Bookshelf.
 
 ## Prerequisites
 
@@ -112,12 +101,12 @@ Here we have a file `init.sql` which contains some very basic SQL for creating a
 **init.sql**
 ```sql
 CREATE TABLE IF NOT EXISTS users (
-  id
+  id SERIAL PRIMARY KEY
+, email
 , salt
 , secret
 );
-CREATE UNIQUE INDEX pk_index ON users ( id );
-INSERT INTO users (id, secret, salt) VALUES (
+INSERT INTO users (email, secret, salt) VALUES (
   'foobar@gmail.com'
 , 'berdrackearfsplatinvolfenyastnerickder'
 , 'c6c272e4cf08d3e83cc9ddffa59'
