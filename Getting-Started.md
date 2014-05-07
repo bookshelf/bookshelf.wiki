@@ -85,7 +85,10 @@ var Users = Sqlite3.Model.extend({
 Generally the format of the API follows this example:
 
 ```javascript
-<<Model>>.<<operation>>(<<params>>).<<chainedOperation>>().then(<<callback>>, <<errback>>);
+<<Model>>
+  .<<operation>>(<<params>>)
+  .<<chainedOperation>>()
+  .then(<<callback>>, <<errback>>);
 ```
 
 ### Reading Records
