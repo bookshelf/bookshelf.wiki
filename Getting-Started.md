@@ -1,4 +1,4 @@
-## Welcome to BookShelf.js!
+## Welcome to Bookshelf.js!
 
 Thanks for investigating / choosing bookshelf. To make it easier to get started we'll provide a few "recipes" for common tasks here. Feel free to edit this page and add / link to your own recipes.
 
@@ -6,7 +6,7 @@ If you haven't setup a database yet, see the [Prerequisites](#prerequisites) for
 
 Here we go:
 
-## Bookshelf QuickStart Guide
+## Bookshelf Quickstart Guide
 
 Once you've got some database structure, Getting Started with Bookshelf is fairly easy.
 Although the API syntax may be unfamiliar to you, it's very consistent, so it's quick to learn.
@@ -16,8 +16,7 @@ Although the API syntax may be unfamiliar to you, it's very consistent, so it's 
 ```javascript
 'use strict';
 
-var Bookshelf = require('bookshelf')
-  ;
+var Bookshelf = require('bookshelf');
 
 var Sqlite3 = Bookshelf.initialize({
   client: 'sqlite3',
@@ -78,7 +77,7 @@ Users.collection().query(function (qb) {
 
 ### Detailed Reference
 
-Also, checkout [bookshelfjs.org](http://bookshelfjs.org) for excellent reference material.
+Also, check out [bookshelfjs.org](http://bookshelfjs.org) for excellent reference material.
 
 ## Prerequisites
 
