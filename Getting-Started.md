@@ -61,12 +61,14 @@ return new User({email: 'foobar@gmail.com'})
 ### Inserting a New Record
 
 ```javascript
-return new User({email: 'foobar@gmail.com' }).save({ salt: 'yayaya' }).then(function () {
-  console.log('Record Saved');
-}, function (err) {
-  console.error('Error Saving Record');
-  console.error(err);
-});
+return new User({email: 'foobar@gmail.com' }).save({ salt: 'yayaya' })
+  .then(function () {
+    console.log('Record Saved');
+  })
+  .catch(function (err) {
+    console.error('Error Saving Record');
+    console.error(err);
+  });
 ```
 
 ### Documentation
