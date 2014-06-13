@@ -20,7 +20,7 @@ Orm = Bookshelf.initialize({
   }
 });
 
-require('bookshelf/plugins/visibility')(Orm);
+Orm.plugin('visibility');
 
 Db.Users = Orm.Model.extend({
   tableName: 'users'
