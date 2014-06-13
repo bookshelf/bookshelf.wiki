@@ -3,6 +3,11 @@ If `visible` or `hidden` attributes are defined on the model as arrays, the spec
 See [#187](https://github.com/tgriesser/bookshelf/pull/187)
 
 ```javascript
+var Bookshelf = require('bookshelf')
+  , Db = {}
+  , Orm
+  ;
+
 Orm = Bookshelf.initialize({
   client: 'postgresql',
   connection: {
@@ -10,7 +15,7 @@ Orm = Bookshelf.initialize({
     port     : '5432',
     user     : 'someuser',
     password : 'somesecret',
-    database : 'auctionmobility_dev',
+    database : 'dev',
     charset  : 'UTF8_GENERAL_CI'
   }
 });
