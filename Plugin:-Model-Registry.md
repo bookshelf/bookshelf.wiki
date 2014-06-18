@@ -36,7 +36,30 @@ The plugin monkey patches Bookshelf's relation functions (`hasOne`, `hasMany`, `
 
 For example: 
 
-```javascript
+```js
+// file: customer.js
+require('./order');
+module.exports = bookshelf.model('Customer', {
+  tableName: 'customers',
+  orders: function() {
+    return this.hasMany('Order');
+  }
+});
+```
+
+```js
+// file: order.js
+require('./customer');
+module.exports = bookshelf.model('Order', {
+  tableName: 'orders',
+  customer: function() {
+    return this.belongsTo('Customer');
+  }
+});
+```
+
+or alternatively, with a defined model:
+```js
 // file: customer.js
 require('./order');
 var Customer = Bookshelf.Model.extend({
@@ -49,7 +72,7 @@ var Customer = Bookshelf.Model.extend({
 module.exports = Bookshelf.model('Customer', Customer);
 ```
 
-```javascript
+```js
 // file: order.js
 require('./customer');
 var Order = Bookshelf.Model.extend({
