@@ -40,7 +40,7 @@ var ModelWithVirtuals = bookshelf.Model.extend({
   }
 });
 ```
-When defining a virtual with a `get` and a `set` property, it can be used in the following way:
+If a setter is not defined, `set` calls will be noops. When defining a virtual with a `get` and a `set` property, it can be used in the following way:
 ```javascript
 var instance = new ModelWithVirtuals({firstName: 'Joe', lastName: 'Shmoe'});
 instance.fullName // => 'Joe Shmoe'
