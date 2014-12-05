@@ -3,12 +3,14 @@ If `visible` or `hidden` attributes are defined on the model as arrays, the spec
 See [#187](https://github.com/tgriesser/bookshelf/pull/187)
 
 ```javascript
+var Knex = require('knex');
 var Bookshelf = require('bookshelf')
   , Db = {}
   , Orm
+  , config
   ;
 
-Orm = Bookshelf.initialize({
+config = {
   client: 'postgresql',
   connection: {
     host     : 'example.com',
@@ -18,7 +20,8 @@ Orm = Bookshelf.initialize({
     database : 'dev',
     charset  : 'UTF8_GENERAL_CI'
   }
-});
+}
+Orm = Bookshelf(Knex(config));
 
 Orm.plugin('visibility');
 
