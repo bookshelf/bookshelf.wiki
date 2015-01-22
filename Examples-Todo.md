@@ -6,4 +6,4 @@ Add common uses cases or under-appreciated features that should have better exam
 
 1. An example showing how a base model with global properties can be defined and other models can derive from it. I think this is a very common use case.
 
-1. How implement basic joins in bookshelf.
+1. Ways to implement basic joins in bookshelf.
