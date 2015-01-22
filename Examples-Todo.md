@@ -4,4 +4,4 @@ Add common uses cases or under-appreciated features that should have better exam
 
 * Omitting pivot attributes in JSON response (https://github.com/tgriesser/bookshelf/issues/588)
 
-* Example showing how a base model with global properties can be defined and other models can derive from it. I think this is a very common use case.
+* An example showing how a base model with global properties can be defined and other models can derive from it. I think this is a very common use case.
