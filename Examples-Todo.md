@@ -9,3 +9,7 @@ Add common uses cases or under-appreciated features that should have better exam
 1. Ways to implement basic joins in bookshelf.
 
 1. How to augment relation query (https://github.com/tgriesser/bookshelf/issues/601).
+
+1. A pagination example
+
+1. An example showing how to return a count of model matching certain criteria (https://github.com/tgriesser/bookshelf/issues/609)
