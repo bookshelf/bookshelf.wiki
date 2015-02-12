@@ -13,3 +13,5 @@ Add common uses cases or under-appreciated features that should have better exam
 1. A pagination example
 
 1. An example showing how to return a count of model matching certain criteria (https://github.com/tgriesser/bookshelf/issues/609)
+
+1. Selecting and ordering by a JSON field
