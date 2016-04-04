@@ -1,5 +1,12 @@
-    
+# Pagination Plugin
+
 Similar to [`Model#fetchAll`](file:///D:/dev/github/anyong/bookshelf/index.html#Model-instance-fetchAll) and [`Collection#fetch`](file:///D:/dev/github/anyong/bookshelf/index.html#Collection-instance-fetch), but fetches a single page of results.
+
+## Installation
+
+To use this plugin, simply call `bookshelf.plugin('pagination')`
+
+## Use
 
 Any options that may be passed to `Model#fetchAll` (such as `withRelated`) may also be passed in the options to `fetchPage`, as you can see in the example below.
 
@@ -18,6 +25,10 @@ In the resulting pagination metadata, you will receive back the parameters used 
 
 Below is an example showing the user of a JOIN query with sort/ordering,
 pagination, and related models.
+
+## Example
+
+### Calling `fetchPage`
 
 ```js
 Car
@@ -41,6 +52,8 @@ Car
  console.log(results); // Paginated results object with metadata example below
 })
 ```
+
+### Reading the `pagination` metadata
 
 The `fetchPage` method attaches a `pagination` property to the resolved `Collection` instance.
 
