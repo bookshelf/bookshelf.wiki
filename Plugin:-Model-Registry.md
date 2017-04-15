@@ -86,3 +86,5 @@ module.exports = Bookshelf.model('Order', Order);
 ```
 
 You still have to require the model somewhere to make sure `Bookshelf.model` is called. Here we're requiring it at the top of each file to make sure it's loaded into the registry, but we don't actually need to assign it to a variable. You don't have to worry that the module won't actually be available when required because of how Node handles circular references. By the time you call `new Order({id: 1}).customer()`, the module will be ready and your relationships will work as expected.
+
+Finally, note that it's possible to both use this plugin for some models/collections while still using the classical instantiation way for the other models/collections.This plugin is not an all-or-nothing strategy.
