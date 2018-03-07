@@ -32,3 +32,5 @@ Db.Users = Orm.Model.extend({
 ```
 
 Using `visible` will whitelist and only those attributes will serialize. Using `hidden` will blacklist only those fields will be hidden. If both are specified then it will be whitelist by default, but `hidden` will override fields in `visible`.
+
+Using `toJSON({ visibility: false })` will disable the visibility plugin for this `toJSON` call
