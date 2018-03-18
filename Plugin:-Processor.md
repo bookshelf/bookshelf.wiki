@@ -6,28 +6,29 @@ You may need a way to override a setter for specific properties on a model, so t
 
 Load the plugin on your Bookshelf instance using `bookshelf.plugin('processor')`.
 
-You will probably also want to add some processors to the Bookshelf instance to do the actual transformations. For example, adding a processor that will cast values into Date objects:
+You will probably also want to create some processors on a module somewhere on your project that can then be reused in several different models. For example, adding a processor that will cast values into Date objects:
 
 ```js
-bookshelf.addProcessor('castToDate', function(value) {
-  return new Date(value);
+// In a file: processors/to-date.js
+module.exports = function castToDate(value) {
+  return new Date(value)
 })
 ```
 
-Then you can assign this processor to specific model attributes. You do this by adding the attribute name and processor to use as a key:value pair in the model's `processors` property:
+Then you can use this processor on specific model attributes. You do this by adding the attribute name and a reference to the processor function as a key:value pair in the model's `processors` property:
 
 ```js
+var castToDate = require('./processors/to-date')
 var MyModel = bookshelf.Model.extend({
   tableName: 'things',
   processors: {
     // loginDate is a model attribute name
-    // 'castToDate' is a string representing the processor to use
-    loginDate: 'castToDate'
+    loginDate: castToDate
   }
 })
 ```
 
-The processor to use can be a string representing the name of an already added processor or a function that accepts a single argument (the value being transformed) and returns the result of the transformation. This means that you can have your processors in their own module and then it's just a matter of requiring that module whenever it is needed on a model, so there's no need to add the processors to Bookshelf before assigning them. Some examples of using functions:
+The processor to use can be an existing function or a new anonymous function that accepts a single argument (the value being transformed) and returns the result of the transformation. This means that you can have your processors in their own module if you want and just require that module whenever it is needed on a model, or if you only need a one time processor it's OK to add the function declaration directly to the processors object of the model. Some examples:
 
 ```js
 var MyModel = bookshelf.Model.extend({
@@ -54,9 +55,13 @@ var MyModel = bookshelf.Model.extend({
 
 // or
 
-// in a file my-processors.js
+// In a file: my-processors.js
 exports.castToDate = function(value) {
   return new Date(value);
+}
+
+exports.doSomeStuff = function(value) {
+  return value + ' some stuff'
 }
 
 // in a model file
@@ -70,44 +75,27 @@ var MyModel = bookshelf.Model.extend({
 ```
 
 ## Methods
-#### `bookshelf.addProcessor(name, processor)`
-Adds a processor to the associated Bookshelf instance. You must specify a name string and the function to add.
+
+This plugin defines no methods of its own that are useful to users.
+
+## Attributes
+
+#### `Model.processors`
+An object mapping attribute names to one or more processor functions to apply to that attribute. By default the value of this property is `false` to indicate that this model doesn't have any processors set.
 
 ```js
 var bookshelf = Bookshelf(knex)
 bookshelf.plugin('processor')
-bookshelf.addProcessor('trim', function(string) {
-  return string.trim()
+var MyModel = bookshelf.Model.extend({tableName: 'something'})
+MyModel.processors // => false
+
+var AnotherModel = bookshelf.Model.extend({
+  tableName: 'something',
+  processors: {
+    name: myProcessors.trim
+  }
 })
+MyModel.processors // => {name: [Function]}
 ```
 
-* Argument *{string}* `name` The name of the processor to add. This is how the processor will be identified.
-* Argument *{function}* `processor` The actual processor function to add.
-* Returns *{undefined}*
-
-*****************
-
-#### `bookshelf.removeProcessor(name)`
-Removes a previously added processor from the associated Bookshelf instance. You must specify a name string. If the name doesn't match an existing processor nothing will change and no error will be emitted.
-
-```js
-var bookshelf = Bookshelf(knex)
-bookshelf.plugin('processor')
-bookshelf.removeProcessor('trim')
-```
-
-* Argument *{string}* `name` The name of the processor to remove. This is the same name string that was used when adding it.
-* Returns *{undefined}*
-
-*************
-
-#### `bookshelf.removeAllProcessors()`
-Removes all previously added processors from the associated Bookshelf instance. If there are no processors already then nothing will change and no error will be emitted.
-
-```js
-var bookshelf = Bookshelf(knex);
-bookshelf.plugin('processor');
-bookshelf.removeAllProcessors();
-```
-
-* Returns *{undefined}*
+* Type *{Boolean}* or *{Object}*
