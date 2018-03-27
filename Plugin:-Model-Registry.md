@@ -24,10 +24,10 @@ Because Node creates empty *copies* of modules to avoid infinite loops with circ
 Load the plugin on your Bookshelf instance using `Bookshelf.plugin('registry')`.
 
 ### Methods
-##### `bookshelf.model(name, [Model])` => `Model`
+##### `bookshelf.model(name, [Model], [staticProps])` => `Model`
 Registers a model. Omit `Model` to return a previously registered model with the provided `name`.
 *****************
-##### `bookshelf.collection(name, [Collection])` => `Collection`
+##### `bookshelf.collection(name, [Collection], [staticProps])` => `Collection`
 Same semantics as `Bookshelf.model`.
 *************
 
