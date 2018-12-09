@@ -43,6 +43,8 @@ before for checking if a `hasOne` relation was set, this is no longer necessary,
 if (model.singleRelation) { ... }
 ```
 
+If you were depending on the return value always being an object you'll have to adapt your code to handle the possibility of a `null` relation in this case. 
+
 ***
 
 ### New error messages on bad or insufficient morphTo data
