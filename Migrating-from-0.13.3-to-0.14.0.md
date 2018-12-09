@@ -29,7 +29,7 @@ Now, if you want to have duplicate models in your collection you have to pass `m
 
 Related PR: [#1839](https://github.com/bookshelf/bookshelf/pull/1839)
 
-This shouldn't cause many issues, but the return value when serializing a model with an empty `hasOne` relation the result will now be `null` for consistency with `belongsTo`.
+This shouldn't cause many issues but now, when serializing a model with an empty `hasOne` relation, the result will be `null` for consistency with `belongsTo`.
 
 If you were using:
 
@@ -41,4 +41,73 @@ before for checking if a `hasOne` relation was set, this is no longer necessary,
 
 ```js
 if (model.singleRelation) { ... }
+```
+
+***
+
+### New error messages on bad or insufficient morphTo data
+
+Related PR: [#1824](https://github.com/bookshelf/bookshelf/pull/1824)
+
+Previously there was an error that was only thrown when the defined morph type couldn't be found in any of the possible target types, but the message was a bit ambiguous because it only said that the target model couldn't be found, which isn't very helpful.
+
+Now when trying to eager load a row that doesn't have the type attribute set there will be a new error thrown:
+
+```
+The target polymorphic model could not be determined because it's missing the type attribute
+```
+
+For example, the above error will be shown if you have a model in your database like this:
+
+```js
+const Photo = Bookshelf.Model.extend({
+  tableName: 'photos',
+  imageable() {
+    return this.morphTo('imageable', Site, [Author, 'profile_pic'])
+  }
+})
+
+new Photo({ name: 'something', imageable_id: 4, imageable_type: null }).save()
+```
+
+And you try to fetch it with its related `imageable`:
+
+```js
+Photo.fetchAll({withRelated: ['imageable']})
+```
+
+Additionally in the following situation of an unrecognized morph type:
+
+```js
+new Photo({ name: 'something', imageable_id: 4, imageable_type: 'bad-type' }).save()
+```
+
+where `bad-type` is not one of the types that the `imageable` expects now the error message also clearly says so:
+
+```
+The target polymorphic type "bad-type" is not one of the defined target types
+```
+
+instead of the previous generic message:
+
+```
+The target polymorphic model was not found
+```
+
+In this case if you were doing checks based on the error message you'll have to update your logic to deal with these two cases.
+
+***
+
+### Saving a model that hasn't changed won't update updated_at
+
+Related PR: [#1798](https://github.com/bookshelf/bookshelf/pull/1798)
+
+Previously when saving a model that had no changes it would still update the `updated_at` column in case the model had the option `hasTimestamps: true`. If you were using this to only update the `updated_at` attribute of a model without doing any further changes you can now achieve the same thing by changing:
+
+```js
+// Before
+myModel.save() // updated_at got updated to the current date
+
+// Now
+myModel.save({updated_at: new Date()})
 ```
