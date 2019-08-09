@@ -1,6 +1,6 @@
 ### Processor plugin
 
-Related PR: [#???](https://github.com/bookshelf/bookshelf/pull/???)
+Related PR: [#2000](https://github.com/bookshelf/bookshelf/pull/2000)
 
 The `processor` plugin was removed from core Bookshelf and moved to its own separate package and repository. You can find it in [bookshelf/processor-plugin](https://github.com/bookshelf/processor-plugin).
 
@@ -19,7 +19,7 @@ and then:
 ***
 ### Case Converter plugin
 
-Related PR: [#???](https://github.com/bookshelf/bookshelf/pull/???)
+Related PR: [#2000](https://github.com/bookshelf/bookshelf/pull/2000)
 
 The `case-converter` plugin was removed from core Bookshelf and moved to its own separate package and repository. You can find it in [bookshelf/case-converter-plugin](https://github.com/bookshelf/case-converter-plugin).
 
@@ -38,7 +38,7 @@ and then:
 ***
 ### Virtuals plugin
 
-Related PR: [#???](https://github.com/bookshelf/bookshelf/pull/???)
+Related PR: [#2000](https://github.com/bookshelf/bookshelf/pull/2000)
 
 The `virtuals` plugin was removed from core Bookshelf and moved to its own separate package and repository. You can find it in [bookshelf/virtuals-plugin](https://github.com/bookshelf/virtuals-plugin).
 
