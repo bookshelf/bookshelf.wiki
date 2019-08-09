@@ -36,3 +36,22 @@ and then:
     bookshelf.plugin('bookshelf-case-converter-plugin')
 
 ***
+### Virtuals plugin
+
+Related PR: [#???](https://github.com/bookshelf/bookshelf/pull/???)
+
+The `virtuals` plugin was removed from core Bookshelf and moved to its own separate package and repository. You can find it in [bookshelf/virtuals-plugin](https://github.com/bookshelf/virtuals-plugin).
+
+To migrate to the new package install it with:
+
+    npm install bookshelf-virtuals-plugin
+
+and then:
+
+    // Replace this
+    bookshelf.plugin('virtuals')
+
+    // With this
+    bookshelf.plugin('bookshelf-virtuals-plugin')
+
+***
