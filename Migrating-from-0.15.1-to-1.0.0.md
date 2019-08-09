@@ -17,3 +17,22 @@ and then:
     bookshelf.plugin('bookshelf-processor-plugin')
 
 ***
+### Case Converter plugin
+
+Related PR: [#???](https://github.com/bookshelf/bookshelf/pull/???)
+
+The `case-converter` plugin was removed from core Bookshelf and moved to its own separate package and repository. You can find it in [bookshelf/case-converter-plugin](https://github.com/bookshelf/case-converter-plugin).
+
+To migrate to the new package install it with:
+
+    npm install bookshelf-case-converter-plugin
+
+and then:
+
+    // Replace this
+    bookshelf.plugin('case-converter')
+
+    // With this
+    bookshelf.plugin('bookshelf-case-converter-plugin')
+
+***
