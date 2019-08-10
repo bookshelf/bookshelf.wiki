@@ -69,9 +69,9 @@ const someModels = myCollection.where({ name: 'Bob' })
 const otherModels = myCollection.where({ name: 'Bob', age: 35 })
 
 // After
-const someModels = myCollection.filter(model => model.get('name) === 'Bob')
+const someModels = myCollection.filter(model => model.get('name') === 'Bob')
 const someModels = myCollection.filter(model => {
-  return model.get('name) === 'Bob' && model.get('age') === 35
+  return model.get('name') === 'Bob' && model.get('age') === 35
 })
 ```
 
@@ -87,5 +87,5 @@ This method was removed. If you were relying on it you can achieve the same resu
 const someModels = myCollection.findWhere({ name: 'Bob' })
 
 // After
-const someModels = myCollection.find(model => model.get('name) === 'Bob')
+const someModels = myCollection.find(model => model.get('name') === 'Bob')
 ```
