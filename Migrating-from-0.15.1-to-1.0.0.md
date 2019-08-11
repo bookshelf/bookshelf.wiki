@@ -98,37 +98,45 @@ Related PR: [#2002](https://github.com/bookshelf/bookshelf/pull/2002)
 These methods were removed. If you relied on them you'll have to adapt your code like so:
 
 ```js
-/*** Before ***/
+/** Model#invert **/
 
-// Model#invert
+// before
 const invertedModel = model.invert()
-// Model#keys
-const keys = model.keys()
-// Model#toPairs
-const pairs = model.toPairs()
-// Model#values
-const values = model.values()
-
-/*** After ***/
-
+// after
 const _ = require('lodash')
-
-// Model#invert
 const invertedModel = _.invert(model.attributes)
+```
+```js
+/** Model#keys **/
 
-// Model#keys
+// before
+const keys = model.keys()
+// after
 const keys = Object.keys(model.attributes)
 // or
+const _ = require('lodash')
 const keys = _.keys(model.attributes)
+```
+```js
+/** Model#toPairs **/
 
-// Model#toPairs
+// before
+const pairs = model.toPairs()
+// after
 const pairs = Object.entries(model.attributes)
 // or
+const _ = require('lodash')
 const pairs = _.pairs(model.attributes)
+```
+```js
+/** Model#values **/
 
-// Model#values
+// before
+const values = model.values()
+// after
 const values = Object.values(model.attributes)
 // or
+const _ = require('lodash')
 const values = _.values(model.attributes)
 ```
 
@@ -140,125 +148,192 @@ Related PR: [#2002](https://github.com/bookshelf/bookshelf/pull/2002)
 These methods were removed. If you relied on them you'll have to adapt your code like so:
 
 ```js
-/*** Before ***/
+/** Collection#chain **/
 
-// Collection#chain
+// before
 const value = collection.chain().moreLodashMethods().value()
-// Collection#difference
-const diff = collection.difference(otherCollection.models)
-// Collection#drop
-const smallerCollection = collection.drop(2)
-// Collection#each
-collection.each(model => console.log(model.get('name')))
-// Collection#first
-const first = collection.first()
-// Collection#head
-const first = collection.head()
-// Collection#indexOf
-const modelIndex = collection.indexOf(model)
-// Collection#initial
-const smallerCollection = collection.initial()
-// Collection#last
-const lastModel = collection.last()
-// Collection#lastIndexOf
-const modelIndex = collection.lastIndexOf(model)
-// Collection#max
-const model = collection.max()
-// Collection#maxBy
-const model = collection.maxBy(model => model.get('age'))
-// Collection#min
-const model = collection.min()
-// Collection#minBy
-const model = collection.minBy(model => model.get('age'))
-// Collection#shuffle
-const shuffledCollection = collection.shuffle()
-// Collection#size
-const size = collection.size()
-// Collection#tail
-const smallerCollection = collection.tail()
-// Collection#take
-const smallerCollection = collection.take(2)
-// Collection#without
-const smallerCollection = collection.without(model)
-
-
-/*** After ***/
-
+// after
 const _ = require('lodash')
-
-// Collection#chain
 const value = _.chain(collection.models).moreLodashMethods().value()
+```
+```js
+/** Collection#difference **/
 
-// Collection#difference
+// before
+const diff = collection.difference(otherCollection.models)
+// after
+const _ = require('lodash')
 const diff = _.difference(collection.models, otherCollection.models)
+```
+```js
+/** Collection#drop **/
 
-// Collection#drop
+// before
+const smallerCollection = collection.drop(2)
+// after
+const _ = require('lodash')
 const smallerCollection = _.drop(collection.models, 2)
+```
+```js
+/** Collection#each **/
 
-// Collection#each
+// before
+collection.each(model => console.log(model.get('name')))
+// after
 collection.forEach(model => console.log(model.get('name')))
 // or
 collection.models.forEach(model => console.log(model.get('name')))
 // or
+const _ = require('lodash')
 _.each(collection.models, model => console.log(model.get('name')))
+```
+```js
+/** Collection#first **/
 
-// Collection#first
+// before
+const first = collection.first()
+// after
 const first = collection.at(0)
 // or
+const _ = require('lodash')
 const first = _.first(collection.models)
+```
+```js
+/** Collection#head **/
 
-// Collection#head
+// before
+const first = collection.head()
+// after
 const first = collection.at(0)
 // or
+const _ = require('lodash')
 const first = _.head(collection.models)
+```
+```js
+/** Collection#indexOf **/
 
-// Collection#indexOf
+// before
+const modelIndex = collection.indexOf(model)
+// after
 const modelIndex = collection.models.indexOf(model)
 // or
+const _ = require('lodash')
 const modelIndex = _.indexOf(collection.models, model)
+```
+```js
+/** Collection#initial **/
 
-// Collection#initial
+// before
+const smallerCollection = collection.initial()
+// after
 const smallerCollection = collection.slice(0, -1)
 // or
+const _ = require('lodash')
 const smallerCollection = _.initial(collection.models)
+```
+```js
+/** Collection#last **/
 
-// Collection#last
+// before
+const lastModel = collection.last()
+// after
 const lastModel = collection.slice(-1)[0]
 // or
+const _ = require('lodash')
 const lastModel = _.last(collection.models)
+```
+```js
+/** Collection#lastIndexOf **/
 
-// Collection#lastIndexOf
+// before
+const modelIndex = collection.lastIndexOf(model)
+// after
 const modelIndex = collection.models.lastIndexOf(model)
 // or
+const _ = require('lodash')
 const modelIndex = _.lastIndexOf(collection.models, model)
+```
+```js
+/** Collection#max **/
 
-// Collection#max
+// before
+const model = collection.max()
+// after
+const _ = require('lodash')
 const model = _.max(collection.models)
+```
+```js
+/** Collection#maxBy **/
 
-// Collection#maxBy
+// before
+const model = collection.maxBy(model => model.get('age'))
+// after
+const _ = require('lodash')
 const model = _.maxBy(collection.models, model => model.get('age'))
+```
+```js
+/** Collection#min **/
 
-// Collection#min
+// before
+const model = collection.min()
+// after
+const _ = require('lodash')
 const model = _.min(collection.models)
+```
+```js
+/** Collection#minBy **/
 
-// Collection#minBy
+// before
+const model = collection.minBy(model => model.get('age'))
+// after
+const _ = require('lodash')
 const model = _.minBy(collection.models, model => model.get('age'))
+```
+```js
+/** Collection#shuffle **/
 
-// Collection#shuffle
+// before
+const shuffledCollection = collection.shuffle()
+// after
+const _ = require('lodash')
 const shuffledCollection = _.shuffle(collection.models)
+```
+```js
+/** Collection#size **/
 
-// Collection#size
+// before
+const size = collection.size()
+// after
 const size = collection.length
+```
+```js
+/** Collection#tail **/
 
-// Collection#tail
+// before
+const smallerCollection = collection.tail()
+// after
 const smallerCollection = collection.slice(1)
 // or
+const _ = require('lodash')
 const smallerCollection = _.tail(collection.models)
+```
+```js
+/** Collection#take **/
 
-// Collection#take
+// before
+const smallerCollection = collection.take(2)
+// after
 const smallerCollection = collection.slice(0, 2)
 // or
+const _ = require('lodash')
 const smallerCollection = _.take(collection.models, 2)
+```
+```js
+/** Collection#without **/
 
-// Collection#without
+// before
+const smallerCollection = collection.without(model)
+// after
+const _ = require('lodash')
 const smallerCollection = _.without(collection.models, model)
+```
