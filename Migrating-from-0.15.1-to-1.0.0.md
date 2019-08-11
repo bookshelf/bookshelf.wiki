@@ -93,7 +93,7 @@ const someModels = myCollection.find(model => model.get('name') === 'Bob')
 ***
 ### Model lodash methods `invert`, `keys`, `toPairs`, `values`
 
-Related PR: [#2002](https://github.com/bookshelf/bookshelf/pull/2002)
+Related PR: [#2005](https://github.com/bookshelf/bookshelf/pull/2005)
 
 These methods were removed. If you relied on them you'll have to adapt your code like so:
 
@@ -143,7 +143,7 @@ const values = _.values(model.attributes)
 ***
 ### Collection lodash methods `chain`, `difference`, `drop`, `each`, `head`, `indexOf`, `initial`, `lastIndexOf`, `max`, `maxBy`, `min`, `minBy`, `shuffle`, `size`, `tail`, `take`, `without`
 
-Related PR: [#2002](https://github.com/bookshelf/bookshelf/pull/2002)
+Related PR: [#2005](https://github.com/bookshelf/bookshelf/pull/2005)
 
 These methods were removed. If you relied on them you'll have to adapt your code like so:
 
