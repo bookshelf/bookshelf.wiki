@@ -130,3 +130,52 @@ const pairs = _.pairs(model.attributes)
 const values = Object.values(model.attributes)
 // or
 const values = _.values(model.attributes)
+```
+
+***
+### Collection lodash methods `chain`, `difference`, `drop`, `each`, `first`
+
+Related PR: [#2002](https://github.com/bookshelf/bookshelf/pull/2002)
+
+These methods were removed. If you relied on them you'll have to adapt your code like so:
+
+```js
+/*** Before ***/
+
+// Collection#chain
+const value = collection.chain().moreLodashMethods().value()
+// Collection#difference
+const diff = collection.difference(otherCollection.models)
+// Collection#drop
+const smallerCollection = collection.drop(2)
+// Collection#each
+collection.each(model => console.log(model.get('name')))
+// Collection#first
+const first = collection.first()
+// Collection#head
+const first = collection.head()
+
+/*** After ***/
+
+const _ = require('lodash')
+
+// Collection#chain
+const value = _.chain(collection.models).moreLodashMethods().value()
+
+// Collection#difference
+const diff = _.difference(collection.models, otherCollection.models)
+
+// Collection#drop
+const smallerCollection = _.drop(collection.models, 2)
+
+// Collection#each
+collection.forEach(model => console.log(model.get('name')))
+// or
+collection.models.forEach(model => console.log(model.get('name')))
+// or
+_.each(collection.models, model => console.log(model.get('name')))
+
+// Collection#first
+const first = collection.at(0)
+// or
+const first = _.first(collection.models)
