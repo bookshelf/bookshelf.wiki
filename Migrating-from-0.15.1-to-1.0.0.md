@@ -133,7 +133,7 @@ const values = _.values(model.attributes)
 ```
 
 ***
-### Collection lodash methods `chain`, `difference`, `drop`, `each`, `first`
+### Collection lodash methods `chain`, `difference`, `drop`, `each`, `first`, `head`, `indexOf`, `initial`, `last`, `lastIndexOf`, `max`, `maxBy`, `min`, `minBy`, `shuffle`, `size`, `tail`, `take`, `without`
 
 Related PR: [#2002](https://github.com/bookshelf/bookshelf/pull/2002)
 
@@ -154,6 +154,33 @@ collection.each(model => console.log(model.get('name')))
 const first = collection.first()
 // Collection#head
 const first = collection.head()
+// Collection#indexOf
+const modelIndex = collection.indexOf(model)
+// Collection#initial
+const smallerCollection = collection.initial()
+// Collection#last
+const lastModel = collection.last()
+// Collection#lastIndexOf
+const modelIndex = collection.lastIndexOf(model)
+// Collection#max
+const model = collection.max()
+// Collection#maxBy
+const model = collection.maxBy(model => model.get('age'))
+// Collection#min
+const model = collection.min()
+// Collection#minBy
+const model = collection.minBy(model => model.get('age'))
+// Collection#shuffle
+const shuffledCollection = collection.shuffle()
+// Collection#size
+const size = collection.size()
+// Collection#tail
+const smallerCollection = collection.tail()
+// Collection#take
+const smallerCollection = collection.take(2)
+// Collection#without
+const smallerCollection = collection.without(model)
+
 
 /*** After ***/
 
@@ -179,3 +206,59 @@ _.each(collection.models, model => console.log(model.get('name')))
 const first = collection.at(0)
 // or
 const first = _.first(collection.models)
+
+// Collection#head
+const first = collection.at(0)
+// or
+const first = _.head(collection.models)
+
+// Collection#indexOf
+const modelIndex = collection.models.indexOf(model)
+// or
+const modelIndex = _.indexOf(collection.models, model)
+
+// Collection#initial
+const smallerCollection = collection.slice(0, -1)
+// or
+const smallerCollection = _.initial(collection.models)
+
+// Collection#last
+const lastModel = collection.slice(-1)[0]
+// or
+const lastModel = _.last(collection.models)
+
+// Collection#lastIndexOf
+const modelIndex = collection.models.lastIndexOf(model)
+// or
+const modelIndex = _.lastIndexOf(collection.models, model)
+
+// Collection#max
+const model = _.max(collection.models)
+
+// Collection#maxBy
+const model = _.maxBy(collection.models, model => model.get('age'))
+
+// Collection#min
+const model = _.min(collection.models)
+
+// Collection#minBy
+const model = _.minBy(collection.models, model => model.get('age'))
+
+// Collection#shuffle
+const shuffledCollection = _.shuffle(collection.models)
+
+// Collection#size
+const size = collection.length
+
+// Collection#tail
+const smallerCollection = collection.slice(1)
+// or
+const smallerCollection = _.tail(collection.models)
+
+// Collection#take
+const smallerCollection = collection.slice(0, 2)
+// or
+const smallerCollection = _.take(collection.models, 2)
+
+// Collection#without
+const smallerCollection = _.without(collection.models, model)
