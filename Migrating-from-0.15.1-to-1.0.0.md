@@ -141,7 +141,7 @@ const values = _.values(model.attributes)
 ```
 
 ***
-### Collection lodash methods `chain`, `difference`, `drop`, `each`, `first`, `head`, `indexOf`, `initial`, `last`, `lastIndexOf`, `max`, `maxBy`, `min`, `minBy`, `shuffle`, `size`, `tail`, `take`, `without`
+### Collection lodash methods `chain`, `difference`, `drop`, `each`, `head`, `indexOf`, `initial`, `lastIndexOf`, `max`, `maxBy`, `min`, `minBy`, `shuffle`, `size`, `tail`, `take`, `without`
 
 Related PR: [#2002](https://github.com/bookshelf/bookshelf/pull/2002)
 
@@ -188,26 +188,14 @@ const _ = require('lodash')
 _.each(collection.models, model => console.log(model.get('name')))
 ```
 ```js
-/** Collection#first **/
-
-// before
-const first = collection.first()
-// after
-const first = collection.at(0)
-// or
-const _ = require('lodash')
-const first = _.first(collection.models)
-```
-```js
 /** Collection#head **/
 
 // before
-const first = collection.head()
+const head = collection.head()
 // after
-const first = collection.at(0)
+const head = collection.first()
 // or
-const _ = require('lodash')
-const first = _.head(collection.models)
+const head = collection.at(0)
 ```
 ```js
 /** Collection#indexOf **/
@@ -230,17 +218,6 @@ const smallerCollection = collection.slice(0, -1)
 // or
 const _ = require('lodash')
 const smallerCollection = _.initial(collection.models)
-```
-```js
-/** Collection#last **/
-
-// before
-const lastModel = collection.last()
-// after
-const lastModel = collection.slice(-1)[0]
-// or
-const _ = require('lodash')
-const lastModel = _.last(collection.models)
 ```
 ```js
 /** Collection#lastIndexOf **/
