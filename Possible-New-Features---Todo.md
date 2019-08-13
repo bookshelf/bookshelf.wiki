@@ -1,3 +1,3 @@
-- `hasOne` or `hasMany` :through (e.g. `this.hasMany(Target, Through);`)
-- Pagination/Batch Query Processing
+- ~~`hasOne` or `hasMany` :through (e.g. `this.hasMany(Target, Through);`)~~
+- ~~Pagination/Batch Query Processing~~
 - Query result caching layer
