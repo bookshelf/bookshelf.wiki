@@ -1,22 +1,17 @@
-### Default to `{require: true}` on all fetch operations
+### Default to `{require: true}` on `Model#fetch` and `Collection#fetchOne`
 
-Related PR: [#200?](https://github.com/bookshelf/bookshelf/pull/200?)
+Related PR: [#2006](https://github.com/bookshelf/bookshelf/pull/2006)
 
-The default was changed to `{require: true}` on all fetch operations:
+The default was changed to `{require: true}` on the following fetch operations:
 
 - Model#fetch
-- Model#fetchAll
-- Model#fetchPage
-- Model.fetchAll
-- Model.fetchPage
-- Collection#fetch
 - Collection#fetchOne
 
 **Note** that a new model option was also added to help you define this behavior on a per-model basis: [Model#requireFetch](https://bookshelfjs.org/api.html#Model-instance-requireFetch).
 
-This change in behavior means that all of these operations will be rejected with an error if there are no results. You'll have to adapt your fetch code to deal with these errors if you'd like to adopt the new defaults.
+This change in behavior means that the fetch operations mentioned will be rejected with an error if there are no results. You'll have to adapt your fetch code to deal with these errors if you'd like to adopt the new defaults.
 
-If you prefer the previous behavior of returning either an empty collection or `null` in this situation you'll have to either pass the `require: false` option to all affected fetch calls, or add the `requireFetch: false` option to your model definitions.
+If you prefer the previous behavior of returning `null` in this situation you'll have to either pass the `require: false` option to all affected fetch calls, or add the `requireFetch: false` option to your model definitions.
 
 ```js
 // Before
@@ -27,7 +22,7 @@ new MyModel({id: 1}).fetch(model => {
 // Now
 new MyModel({id: 1}).fetch(model => {
   // A model is guaranteed to exist
-}).catch(ModelNotFoundError => {
+}).catch(MyModel.NotFoundError => {
   // Do something if there are no results 
 })
 
