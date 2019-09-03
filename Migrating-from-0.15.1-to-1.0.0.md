@@ -36,7 +36,90 @@ new MyModel({id: 1}).fetch(model => {
   if (!model) // Do something if there are no results
 })
 ```
+***
 
+### Different arguments on after save event listeners (`saved`, `created` and `updated`) 
+
+Related PR: [#2012](https://github.com/bookshelf/bookshelf/pull/2012)
+
+The event signatures have changed by removing the second argument that was being passed to the event listeners of:
+- [Model#event:created](https://bookshelfjs.org/api.html#Model-event-created)
+- [Model#event:updated](https://bookshelfjs.org/api.html#Model-event-updated)
+- [Model#event:saved](https://bookshelfjs.org/api.html#Model-event-saved)
+
+#### Model#event:created
+
+```js
+// Before
+bookshelf.model('MyModel', {
+  initialize() {
+    this.on('created', (model, newId, options) => {
+      // ...
+    })
+  }
+}
+
+// After
+bookshelf.model('MyModel', {
+  initialize() {
+    this.on('created', (model, options) => {
+      const newId = model.id
+      // ...
+    })
+  }
+}
+```
+
+#### Model#event:updated
+
+```js
+// Before
+bookshelf.model('MyModel', {
+  initialize() {
+    this.on('updated', (model, numberOfAffectedRows, options) => {
+      // ...
+    })
+  }
+}
+
+// After
+bookshelf.model('MyModel', {
+  initialize() {
+    this.on('updated', (model, options) => {
+      const numberOfAffectedRows = 1
+      // ...
+    })
+  }
+}
+```
+
+#### Model#event:saved
+
+```js
+// Before
+bookshelf.model('MyModel', {
+  initialize() {
+    this.on('saved', (model, differentThings, options) => {
+      // differentThings can be either the number of affected rows (always 1) or
+      // an array containing the id of the inserted model
+      // ...
+    })
+  }
+}
+
+// After
+bookshelf.model('MyModel', {
+  initialize() {
+    this.on('saved', (model, options) => {
+      const modelId = model.id
+      const numberOfAffectedRows = 1
+      // ...
+    })
+  }
+}
+```
+
+***
 ### Processor plugin
 
 Related PR: [#2000](https://github.com/bookshelf/bookshelf/pull/2000)
